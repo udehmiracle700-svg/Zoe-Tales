@@ -17,6 +17,11 @@ npm run build
 npm run preview
 ```
 
+The build creates lossless WebP versions of large page images without changing
+their decoded pixels. Above-the-fold images are prioritized and images further
+down the page load lazily. The production build also includes `robots.txt` and
+an XML sitemap at `/sitemap.xml`.
+
 The home page at `/` presents the Bible story collection. The separate
 activities page is available at `/activities`. Both pages use responsive
 navigation and local visual assets, with no external image service.
@@ -42,3 +47,7 @@ After DNS has propagated, the site will be available at
 `https://zoetales.uk`. To deploy later changes, pull the latest code and run
 `docker compose up -d --build` again. Use `docker compose logs -f` to view logs
 or `docker compose down` to stop the services.
+
+To help Google discover the site, verify `zoetales.uk` in Google Search Console
+and submit `https://zoetales.uk/sitemap.xml`. Search indexing and rankings are
+controlled by Google and are not immediate.

@@ -1,12 +1,13 @@
 import { useState } from 'react'
-import heroImage from './assets/hero-art.png'
-import homeNoahImage from './assets/home-noah.png'
-import homeDavidImage from './assets/home-david.png'
-import homeCreationImage from './assets/home-creation.png'
 import homeAnimatedStoryBadge from './assets/home-animated-story-badge.png'
-import familyImage from './assets/family-photo.png'
 import zoetalesLogo from './assets/zoetales-emblem.png'
 import './App.css'
+
+const heroImage = '/images/hero-art.webp'
+const homeNoahImage = '/images/home-noah.webp'
+const homeDavidImage = '/images/home-david.webp'
+const homeCreationImage = '/images/home-creation.webp'
+const familyImage = '/images/family-photo.webp'
 
 const navigation = [
   ['Home', '/#home'],
@@ -83,7 +84,7 @@ function HomePage() {
           <p className="hero-note">Faith-filled fun for ages 3–12 <span>·</span> Made for growing hearts</p>
         </div>
         <div className="hero-art">
-          <img src={heroImage} alt="An open storybook revealing a magical forest" />
+          <img src={heroImage} alt="An open storybook revealing a magical forest" width={800} height={720} loading="eager" fetchPriority="high" decoding="async" />
         </div>
       </section>
 
@@ -106,8 +107,8 @@ function HomePage() {
           {stories.map((story) => (
             <article className="story-card" key={story.title}>
               <div className="story-image">
-                <img src={story.image} alt="" />
-                {story.badge && <img className="story-badge" src={story.badge} alt="Animated story" />}
+                <img src={story.image} alt={`${story.title} story illustration`} width={410} height={240} loading="lazy" decoding="async" />
+                {story.badge && <img className="story-badge" src={story.badge} alt="Animated story" loading="lazy" decoding="async" />}
               </div>
               <div className="story-body">
                 <p className="story-meta">{story.reference.toUpperCase()} <span>•</span> {story.theme}</p>
@@ -138,7 +139,7 @@ function HomePage() {
       </section>
 
       <section className="family-section section-wrap">
-        <div className="family-image"><img src={familyImage} alt="A family sharing a Bible story beneath a leafy tree" /></div>
+        <div className="family-image"><img src={familyImage} alt="A family sharing a Bible story beneath a leafy tree" width={590} height={390} loading="lazy" decoding="async" /></div>
         <div className="family-copy">
           <p className="eyebrow">FOR THE GROWN-UPS WHO GUIDE THEM</p>
           <h2>Meaningful moments.<br />Faith that grows together.</h2>

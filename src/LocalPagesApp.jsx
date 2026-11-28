@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import homeHeroImage from './assets/about-book-clean.png'
-import activitiesHeroImage from './assets/faith-grows-together.png'
-import bibleNoahImage from './assets/bible-noah.png'
-import bibleDavidImage from './assets/bible-david.png'
-import bibleCreationImage from './assets/bible-creation.png'
-import familyReadingImage from './assets/family-photo.png'
 import zoetalesLogo from './assets/zoetales-emblem.png'
+
+const homeHeroImage = '/images/about-book-clean.webp'
+const activitiesHeroImage = '/images/faith-grows-together.webp'
+const bibleNoahImage = '/images/bible-noah.webp'
+const bibleDavidImage = '/images/bible-david.webp'
+const bibleCreationImage = '/images/bible-creation.webp'
+const familyReadingImage = '/images/family-photo.webp'
 
 const navigation = [
   { label: 'Home', href: '/#home', view: 'home' },
@@ -139,7 +140,7 @@ function StoryCard({ item, onOpen }) {
   return (
     <article className="story-card">
       <div className="card-image-wrap">
-        <img src={item.image} alt="" className="card-image" />
+        <img src={item.image} alt={`${item.title} illustration`} className="card-image" width={410} height={245} loading="lazy" decoding="async" />
       </div>
       <div className="story-card-body">
         <p className="card-meta">{item.label && `${item.label} · `}{item.ages}</p>
@@ -187,7 +188,7 @@ function BibleStoriesPage() {
             <p className="hero-note">For ages 3–12 · Best enjoyed together</p>
           </div>
           <div className="hero-art">
-            <img src={homeHeroImage} alt="An illustrated storybook forest adventure" />
+            <img src={homeHeroImage} alt="An illustrated storybook forest adventure" width={800} height={720} loading="eager" fetchPriority="high" decoding="async" />
           </div>
         </section>
 
@@ -233,7 +234,7 @@ function BibleStoriesPage() {
 
         <section className="story-feature" id="about">
           <div className="feature-inner">
-            <img src={familyReadingImage} alt="Children reading together outdoors" />
+            <img src={familyReadingImage} alt="Children reading together outdoors" width={590} height={390} loading="lazy" decoding="async" />
             <div className="feature-copy">
               <p className="eyebrow dark">Beyond “the end”</p>
               <h2>The story is just<br />the beginning.</h2>
@@ -286,7 +287,7 @@ function ActivitiesPage() {
           <p className="hero-note">For families, Sunday schools & curious little hearts</p>
         </div>
         <div className="hero-art">
-          <img src={activitiesHeroImage} alt="Children enjoying a Bible story together outdoors" />
+          <img src={activitiesHeroImage} alt="Children enjoying a Bible story together outdoors" width={576} height={420} loading="eager" fetchPriority="high" decoding="async" />
         </div>
       </section>
 

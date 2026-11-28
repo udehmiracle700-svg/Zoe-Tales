@@ -71,9 +71,134 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
+@keyframes zoetales-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoetales-hero-reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoetales-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes zoetales-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.hero .hero-copy > *,
+.about-intro .about-content > *,
+.watch-intro .watch-content > * {
+  animation: zoetales-fade-up 700ms both;
+}
+
+.hero .hero-copy > :nth-child(2),
+.about-intro .about-content > :nth-child(2),
+.watch-intro .watch-content > :nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.hero .hero-copy > :nth-child(3),
+.about-intro .about-content > :nth-child(3),
+.watch-intro .watch-content > :nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.hero .hero-copy > :nth-child(4) {
+  animation-delay: 300ms;
+}
+
+.hero .hero-copy > :nth-child(5) {
+  animation-delay: 400ms;
+}
+
+.hero .hero-copy > :nth-child(6) {
+  animation-delay: 500ms;
+}
+
+.hero .hero-art > img {
+  animation: zoetales-hero-reveal 900ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.story-image,
+.card-image-wrap,
+.family-image,
+.about-wonder__image,
+.about-moments__image,
+.watch-spotlight__visual img {
+  animation: zoetales-float 5s ease-in-out infinite;
+}
+
+.story-grid > :nth-child(2) .story-image,
+.story-grid > :nth-child(2) .card-image-wrap,
+.about-values__grid > :nth-child(2) h3,
+.learning-grid > :nth-child(2) h3,
+.watch-audio-card:nth-child(2) h3 {
+  animation-delay: 800ms;
+}
+
+.story-grid > :nth-child(3) .story-image,
+.story-grid > :nth-child(3) .card-image-wrap,
+.about-values__grid > :nth-child(3) h3,
+.learning-grid > :nth-child(3) h3,
+.watch-audio-card:nth-child(3) h3 {
+  animation-delay: 1.6s;
+}
+
+.story-card h3,
+.about-values__grid h3,
+.watch-spotlight__copy h2,
+.watch-audio__heading h2,
+.watch-audio-card__copy h3 {
+  animation: zoetales-bob 4s ease-in-out infinite;
+}
+
+.learning-card h3 {
+  animation: zoetales-bob 4s 400ms ease-in-out infinite;
+}
+
 ::selection {
   color: #fff8e9;
   background: #27755b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media (max-width: 900px) {

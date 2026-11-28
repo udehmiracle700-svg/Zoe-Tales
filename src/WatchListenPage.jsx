@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import noahImage from './assets/watch-story-art.png'
 import zoetalesLogo from './assets/zoetales-emblem.png'
 import './WatchListenPage.css'
+
+const noahImage = '/images/watch-story-art.webp'
 
 const navigation = [
   { label: 'Home', href: '/#home' },
@@ -106,6 +107,10 @@ export default function WatchListenPage() {
               <img
                 src={noahImage}
                 alt="Noah welcomes animals aboard the ark as a rainbow shines over the water"
+                width={730}
+                height={390}
+                loading="lazy"
+                decoding="async"
               />
               <a href="/bible-stories/#stories">
                 <span aria-hidden="true">▶</span> Watch the story

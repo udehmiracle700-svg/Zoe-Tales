@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import aboutImage from './assets/about-wonder.png'
-import familyImage from './assets/family-photo.png'
 import zoetalesLogo from './assets/zoetales-emblem.png'
 import './AboutPage.css'
+
+const aboutImage = '/images/about-wonder.webp'
+const familyImage = '/images/family-photo.webp'
 
 const navigation = [
   { label: 'Home', href: '/#home' },
@@ -92,7 +93,7 @@ export default function AboutPage() {
         <section className="about-wonder">
           <div className="about-content about-wonder__inner">
             <div className="about-wonder__image">
-              <img src={aboutImage} alt="An open storybook revealing a lush forest, river, and Noah's ark" />
+              <img src={aboutImage} alt="An open storybook revealing a lush forest, river, and Noah's ark" width={580} height={450} loading="lazy" decoding="async" />
             </div>
             <div className="about-wonder__copy">
               <p className="about-eyebrow">BRINGING GOD'S WORD TO LIFE</p>
@@ -152,7 +153,7 @@ export default function AboutPage() {
               </a>
             </div>
             <div className="about-moments__image">
-              <img src={familyImage} alt="A family reading together beneath a leafy tree" />
+              <img src={familyImage} alt="A family reading together beneath a leafy tree" width={590} height={390} loading="lazy" decoding="async" />
             </div>
           </div>
         </section>
